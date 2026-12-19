@@ -167,7 +167,6 @@
             transform-style: preserve-3d;
         }
 
-        .flip-card.is-flipped .flip-card-inner,
         @media (hover: hover) {
             .flip-card:hover .flip-card-inner {
                 transform: rotateY(180deg);
@@ -1359,13 +1358,8 @@
            13. РЕЖИМ «ДО / ПОСЛЕ НОВОГО ГОДА» + ТЕСТОВАЯ КНОПКА
         ========================================================= */
         (function initPostNewYearGate() {
-            const params = new URLSearchParams(window.location.search);
-            const urlPreview = params.get('preview') === '1' || window.location.hash === '#preview';
             const isRealNewYear = Date.now() >= target2027;
-            let forceUnlocked = urlPreview || localStorage.getItem('ny2027_test_unlocked') === '1';
 
-            const trigger = document.getElementById('ac2-trigger');
-            const header = document.querySelector('header');
             const letterSection = document.getElementById('letter-section');
             const letterBody = document.getElementById('letter-body');
             const envelopeHint = document.getElementById('envelope-hint');
@@ -1390,14 +1384,6 @@
                 countdownContainer.insertAdjacentElement('afterend', notice);
             }
 
-            let testBtn = document.getElementById('ny-test-toggle-btn');
-            if (!testBtn && header) {
-                testBtn = document.createElement('button');
-                testBtn.id = 'ny-test-toggle-btn';
-                testBtn.className = 'glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all flex items-center gap-2 active:scale-95';
-                header.prepend(testBtn);
-            }
-
             function renderLockedLetter() {
                 if (!letterBody) return;
                 letterBody.innerHTML = '';
@@ -1405,14 +1391,11 @@
                 p1.textContent = 'Пока рановато :) До Нового 2027 года осталось совсем немного.';
                 const p2 = document.createElement('p');
                 p2.textContent = 'Настоящее письмо, наша история, итоги года и секретный файл откроются сразу после полуночи 1 января 2027 года.';
-                const p3 = document.createElement('p');
-                p3.className = 'text-gold-200/80 text-xs sm:text-sm pt-2';
-                p3.textContent = 'Для проверки сейчас можно нажать тестовую кнопку «Открыть (тест)» в правом верхнем углу.';
-                letterBody.append(p1, p2, p3);
+                letterBody.append(p1, p2);
             }
 
             function applyGateState() {
-                const unlocked = isRealNewYear || forceUnlocked;
+                const unlocked = isRealNewYear;
 
                 const ac2TriggerEl = document.getElementById('ac2-trigger');
                 const ac2OverlayEl = document.getElementById('ac2-overlay');
@@ -1453,24 +1436,11 @@
                         heroCta.innerHTML = '<i class="fa-solid fa-lock text-xs"></i><span>Заглянуть в конверт</span>';
                     }
                 }
-
-                if (testBtn) {
-                    if (isRealNewYear) {
-                        testBtn.style.display = 'none';
-                    } else {
-                        testBtn.style.display = 'flex';
-                        testBtn.innerHTML = forceUnlocked
-                            ? '<i class="fa-solid fa-lock text-amber-300"></i><span class="hidden sm:inline">Вернуть «до НГ»</span>'
-                            : '<i class="fa-solid fa-flask text-gold-300"></i><span class="hidden sm:inline">Открыть (тест)</span>';
-                    }
-                }
             }
 
-            // Перехватываем клик по конверту, чтобы текст письма всегда соответствовал режиму
             const sealBtn = document.getElementById('wax-seal-btn');
             envelopeBox?.addEventListener('click', () => {
-                const unlocked = isRealNewYear || forceUnlocked;
-                if (unlocked) {
+                if (isRealNewYear) {
                     applyPersonalization();
                     if (envelopeHint) envelopeHint.textContent = 'С Новым 2027 годом! ✨';
                 } else {
@@ -1484,15 +1454,6 @@
                     envelopeBox?.click();
                 }
             });
-
-            if (testBtn) {
-                testBtn.addEventListener('click', () => {
-                    forceUnlocked = !forceUnlocked;
-                    localStorage.setItem('ny2027_test_unlocked', forceUnlocked ? '1' : '0');
-                    applyGateState();
-                    if (forceUnlocked) launchFireworks();
-                });
-            }
 
             applyGateState();
         })();
@@ -1812,10 +1773,7 @@
   let selected = [];
 
   trigger.addEventListener('click', () => {
-    const isUnlockedNow = Date.now() >= new Date('2027-01-01T00:00:00+03:00').getTime()
-      || new URLSearchParams(window.location.search).get('preview') === '1'
-      || window.location.hash === '#preview'
-      || localStorage.getItem('ny2027_test_unlocked') === '1';
+    const isUnlockedNow = Date.now() >= new Date('2027-01-01T00:00:00+03:00').getTime();
     if (!isUnlockedNow) return;
     overlay.classList.add('active');
     play(sfx.start);
