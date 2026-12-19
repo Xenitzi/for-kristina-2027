@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 годом, Кристина! ✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        night: {
+                            950: '#050811',
+                            900: '#0f172a',
+                            850: '#180b1f',
+                            800: '#1e1b4b',
+                        },
+                        gold: {
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовый фон: тёмно-синий / бордовый градиент с мягким золотистым свечением */
+        body {
+            background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 42%, #180b1f 75%, #050811 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Декоративное мягкое сияние на фоне */
+        .bg-glow {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+
+        /* Эффект glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(254, 240, 138, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+        }
+
+        .glass-card-strong {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(254, 240, 138, 0.24);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Золотистый градиент для текста */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Гирлянда сверху */
+        .garland-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            z-index: 40;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .garland-wire {
+            position: absolute;
+            top: 8px;
+            left: -2%;
+            width: 104%;
+            height: 18px;
+            border-bottom: 2px solid rgba(254, 240, 138, 0.22);
+            border-radius: 50%;
+        }
+
+        .garland-bulb {
+            position: absolute;
+            top: 20px;
+            width: 9px;
+            height: 12px;
+            border-radius: 50% 50% 45% 45%;
+            animation: twinkle 2.6s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.85); }
+            50% { opacity: 1; transform: scale(1.12); filter: brightness(1.35); }
+        }
+
+        /* Интерактивный конверт */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s ease;
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .letter-sheet {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            transform: translateY(16px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-open .letter-sheet {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 3D флип-карточки */
+        .flip-card {
+            perspective: 1000px;
+            height: 210px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.is-flipped .flip-card-inner,
+        @media (hover: hover) {
+            .flip-card:hover .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Плавное появление секций при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-400/30 selection:text-gold-200">
+
+    <!-- Мягкие фоновые свечения -->
+    <div class="bg-glow w-80 h-80 bg-amber-500/30 top-10 -left-20"></div>
+    <div class="bg-glow w-96 h-96 bg-rose-700/25 top-1/3 -right-24"></div>
+    <div class="bg-glow w-80 h-80 bg-indigo-600/30 bottom-10 left-1/4"></div>
+
+    <!-- Канвас для снега -->
+    <canvas id="snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Канвас для конфетти и салюта -->
+    <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Мерцающая гирлянда сверху -->
+    <div class="garland-wrap" id="garland">
+        <div class="garland-wire"></div>
+    </div>
+
+    <!-- Верхние кнопки управления -->
+    <header class="fixed top-5 right-4 sm:right-6 z-50 flex items-center gap-2.5">
+        <button id="toggle-snow-btn"
+                class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all flex items-center gap-2 active:scale-95"
+                title="Включить или выключить снег">
+            <i id="snow-icon" class="fa-solid fa-snowflake text-gold-300"></i>
+            <span class="hidden sm:inline" id="snow-label">Снег: вкл</span>
+        </button>
+        <button id="open-settings-btn"
+                class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all flex items-center gap-2 active:scale-95"
+                title="Настроить имя и письмо">
+            <i class="fa-solid fa-sliders text-gold-300"></i>
+            <span class="hidden sm:inline">Настроить</span>
+        </button>
+    </header>
+
+    <main class="relative z-20">
+
+        <!-- 1. ПЕРВЫЙ ЭКРАН: ЗАГОЛОВОК И СЧЁТЧИКИ -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-24 pb-16">
+            <div class="max-w-3xl mx-auto w-full">
+                <div class="inline-flex items-center gap-2 glass-card px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.22em] text-gold-200/90 mb-7">
+                    <i class="fa-solid fa-sparkles text-gold-400"></i>
+                    <span>С наступающим</span>
+                    <i class="fa-solid fa-sparkles text-gold-400"></i>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold leading-tight tracking-tight mb-5">
+                    С Новым <span class="text-gold-gradient italic">2027</span> годом,<br>
+                    <span id="display-name" class="text-gold-gradient">Кристина</span>!
+                </h1>
+
+                <p class="text-slate-300/90 text-base sm:text-lg max-w-xl mx-auto font-light leading-relaxed mb-10">
+                    Пусть эта ночь подарит ощущение настоящего чуда, а каждый день нового года приносит тепло, улыбки и наши лучшие моменты.
+                </p>
+
+                <!-- Живой обратный отсчёт до 1 января 2027 года -->
+                <div id="countdown-container" class="mb-8">
+                    <p class="text-xs uppercase tracking-[0.22em] text-gold-200/80 mb-4">До Нового 2027 года осталось</p>
+                    <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+                        <div class="glass-card rounded-2xl py-3 sm:py-4 px-2">
+                            <div id="cd-days" class="font-serif text-3xl sm:text-4xl font-bold text-gold-300 leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 mt-1.5 uppercase tracking-wider">дней</div>
+                        </div>
+                        <div class="glass-card rounded-2xl py-3 sm:py-4 px-2">
+                            <div id="cd-hours" class="font-serif text-3xl sm:text-4xl font-bold text-gold-300 leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 mt-1.5 uppercase tracking-wider">часов</div>
+                        </div>
+                        <div class="glass-card rounded-2xl py-3 sm:py-4 px-2">
+                            <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-gold-300 leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 mt-1.5 uppercase tracking-wider">минут</div>
+                        </div>
+                        <div class="glass-card rounded-2xl py-3 sm:py-4 px-2">
+                            <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-gold-300 leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 mt-1.5 uppercase tracking-wider">секунд</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Поздравление после наступления 2027 года -->
+                <div id="new-year-arrived" class="hidden mb-8">
+                    <div class="glass-card rounded-2xl px-6 py-4 inline-block border-gold-400/40">
+                        <p class="font-serif text-2xl sm:text-3xl text-gold-200">
+                            С Новым 2027 годом! Пусть он будет самым счастливым ✨
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Живой счётчик отношений: Мы вместе уже -->
+                <div class="max-w-lg mx-auto mb-11">
+                    <div class="glass-card-strong rounded-3xl p-5 sm:p-6 border-gold-400/30 relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-28 h-28 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="flex items-center justify-center gap-2 text-gold-200 text-xs uppercase tracking-[0.2em] mb-3">
+                            <i class="fa-solid fa-heart text-gold-400 animate-pulse"></i>
+                            <span>Мы вместе уже</span>
+                            <i class="fa-solid fa-heart text-gold-400 animate-pulse"></i>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                            <div class="rounded-2xl bg-white/5 border border-white/10 py-2.5 sm:py-3 px-1">
+                                <div id="rel-days" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 leading-none">0</div>
+                                <div class="text-[10px] sm:text-xs text-slate-400 mt-1 uppercase tracking-wider">дней</div>
+                            </div>
+                            <div class="rounded-2xl bg-white/5 border border-white/10 py-2.5 sm:py-3 px-1">
+                                <div id="rel-hours" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 leading-none">00</div>
+                                <div class="text-[10px] sm:text-xs text-slate-400 mt-1 uppercase tracking-wider">часов</div>
+                            </div>
+                            <div class="rounded-2xl bg-white/5 border border-white/10 py-2.5 sm:py-3 px-1">
+                                <div id="rel-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 leading-none">00</div>
+                                <div class="text-[10px] sm:text-xs text-slate-400 mt-1 uppercase tracking-wider">минут</div>
+                            </div>
+                            <div class="rounded-2xl bg-white/5 border border-white/10 py-2.5 sm:py-3 px-1">
+                                <div id="rel-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 leading-none">00</div>
+                                <div class="text-[10px] sm:text-xs text-slate-400 mt-1 uppercase tracking-wider">секунд</div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-3.5 font-light">
+                            Отсчёт идёт с <span class="text-gold-200/90 font-medium">24 февраля 2025 года, 22:03</span>
+                        </p>
+                    </div>
+                </div>
+
+                <a href="#letter-section"
+                   class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-gold-400 text-night-950 font-semibold text-sm sm:text-base shadow-[0_0_24px_rgba(250,204,21,0.35)] hover:brightness-110 transition-all active:scale-95">
+                    <span>Открыть письмо</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. ИНТЕРАКТИВНЫЙ КОНВЕРТ С ПИСЬМОМ -->
+        <section id="letter-section" class="py-20 sm:py-28 px-5 relative">
+            <div class="max-w-2xl mx-auto text-center reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-300/80 block mb-2">Личное послание</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-4">Тебе письмо</h2>
+                <p id="envelope-hint" class="text-slate-300/80 text-sm sm:text-base mb-10">
+                    Нажми на сургучную печать, чтобы открыть конверт ✨
+                </p>
+
+                <div class="envelope-wrapper max-w-xl mx-auto" id="envelope-wrapper">
+                    <!-- Закрытый конверт -->
+                    <div id="envelope-box" class="relative glass-card-strong rounded-3xl p-8 sm:p-10 cursor-pointer overflow-hidden transition-all duration-500 hover:border-gold-300/50">
+                        <!-- Верхний клапан -->
+                        <div class="envelope-flap absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-amber-900/40 to-night-900/90 border-b border-gold-300/20 rounded-t-3xl z-20 flex items-end justify-center pb-4">
+                        </div>
+
+                        <!-- Сургучная печать -->
+                        <button id="wax-seal-btn"
+                                class="relative z-30 mx-auto my-8 w-20 h-20 rounded-full bg-gradient-to-br from-rose-600 via-red-700 to-rose-900 border-2 border-gold-300/50 shadow-[0_0_28px_rgba(225,29,72,0.55)] flex items-center justify-center text-gold-200 hover:scale-105 transition-transform active:scale-95"
+                                aria-label="Открыть письмо">
+                            <i class="fa-solid fa-heart text-2xl"></i>
+                        </button>
+
+                        <p class="text-gold-200/80 font-serif italic text-xl">Для самой особенной</p>
+                    </div>
+
+                    <!-- Текст открытого письма -->
+                    <div id="letter-sheet" class="letter-sheet glass-card-strong rounded-3xl p-7 sm:p-10 mt-6 text-left border-gold-300/35">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                            <p class="font-serif text-2xl sm:text-3xl text-gold-200">
+                                Моя <span id="letter-name">Кристина</span>,
+                            </p>
+                            <i class="fa-solid fa-feather-pointed text-gold-300/70 text-xl"></i>
+                        </div>
+
+                        <div id="letter-body" class="space-y-4 text-slate-200/95 font-light leading-relaxed text-sm sm:text-base">
+                            <!-- Заполняется через JS -->
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                            <p class="font-serif italic text-xl text-gold-300">С любовью, Тёма ❤️</p>
+                            <span class="text-xs text-slate-400">2027</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ТАЙМЛАЙН «НАШИ ГЛАВНЫЕ СОБЫТИЯ» -->
+        <section id="timeline-section" class="py-20 sm:py-28 px-5 relative">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-300/80 block mb-2">Наша история</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-3">Наши главные события</h2>
+                    <p class="text-slate-300/80 text-sm sm:text-base max-w-xl mx-auto">
+                        Самые запоминающиеся даты и встречи. Любую карточку можно изменить или добавить новую прямо здесь.
+                    </p>
+                </div>
+
+                <!-- Вертикальная линия таймлайна -->
+                <div class="relative reveal">
+                    <div class="absolute left-5 md:left-1/2 top-2 bottom-2 w-px bg-gradient-to-b from-gold-400/60 via-gold-300/30 to-transparent md:-translate-x-1/2"></div>
+                    <div id="timeline-container" class="space-y-8 sm:space-y-10">
+                        <!-- Карточки генерируются через JS -->
+                    </div>
+                </div>
+                <!-- Финальная строка после всех событий -->
+                <div class="mt-14 max-w-xl mx-auto text-center reveal">
+                    <div class="glass-card rounded-3xl px-6 py-5 border-gold-300/25">
+                        <p class="font-serif italic text-2xl sm:text-3xl text-gold-200 leading-snug">
+                            Желаю, чтобы в 2027 эта улыбка с тебя не исчезла ✨
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Кнопка добавления нового события -->
+                <div class="text-center mt-12 reveal">
+                    <button id="add-event-btn"
+                            class="glass-card px-6 py-3 rounded-full text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all inline-flex items-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-plus text-gold-400"></i>
+                        <span>Добавить событие</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ФЛИП-КАРТОЧКИ «ЗА ЧТО Я ТЕБЯ ЛЮБЛЮ» -->
+        <section class="py-20 sm:py-28 px-5 relative">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-300/80 block mb-2">6 маленьких причин</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-3">За что я тебя люблю</h2>
+                    <p class="text-slate-300/80 text-sm sm:text-base">Нажми или наведи на карточку, чтобы перевернуть её</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="love-cards-grid">
+                    <!-- Карточки генерируются через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ГАЛЕРЕЯ «НАШИ МОМЕНТЫ» -->
+        <section class="py-20 sm:py-28 px-5 relative">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-300/80 block mb-2">Фотокнига</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-3">Наши моменты</h2>
+                    <p class="text-slate-300/80 text-sm sm:text-base max-w-xl mx-auto">
+                        Сюда можно добавить любимые фотографии прямо с телефона или компьютера — они сохранятся в этом браузере.
+                    </p>
+                </div>
+
+                <div class="flex justify-center mb-10 reveal">
+                    <label class="glass-card px-6 py-3 rounded-full text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all inline-flex items-center gap-2.5 cursor-pointer active:scale-95">
+                        <i class="fa-solid fa-cloud-arrow-up text-gold-400"></i>
+                        <span>Загрузить фото</span>
+                        <input type="file" id="gallery-upload" accept="image/*" multiple class="hidden">
+                    </label>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                    <!-- Загруженные фото рендерятся через JS -->
+                </div>
+
+                <p id="gallery-empty" class="text-center text-slate-400 text-sm mt-6 hidden">
+                    Пока здесь пусто — нажми «Загрузить фото», чтобы добавить первые кадры.
+                </p>
+            </div>
+        </section>
+
+        <!-- 6. ФИНАЛЬНЫЙ ЭКРАН: САЛЮТ И ПОЖЕЛАНИЕ -->
+        <section class="py-24 sm:py-32 px-5 text-center relative">
+            <div class="max-w-2xl mx-auto reveal">
+                <div class="glass-card-strong rounded-[2rem] p-8 sm:p-12 border-gold-300/30">
+                    <i class="fa-solid fa-champagne-glasses text-4xl text-gold-300 mb-5 block"></i>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-4">
+                        Пусть 2027 будет твоим!
+                    </h2>
+                    <p class="text-slate-300/90 text-sm sm:text-base font-light mb-8 max-w-md mx-auto">
+                        Нажми на кнопку, чтобы запустить салют и получить пожелание на новый год.
+                    </p>
+
+                    <button id="wish-btn"
+                            class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-gold-400 to-amber-500 text-night-950 font-semibold text-sm sm:text-base shadow-[0_0_28px_rgba(250,204,21,0.4)] hover:brightness-110 transition-all active:scale-95">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>
+                        Загадать желание
+                    </button>
+
+                    <div id="wish-output" class="mt-8 hidden">
+                        <div class="rounded-2xl bg-white/5 border border-gold-300/25 px-6 py-4">
+                            <p id="wish-text" class="font-serif text-2xl sm:text-3xl text-gold-200 italic"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="mt-14 text-xs text-slate-500">
+                    Сделано с теплом специально для Кристины · Новый 2027 год
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно настроек (Имя и письмо) -->
+    <div id="settings-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="glass-card-strong rounded-3xl p-6 sm:p-8 w-full max-w-md relative">
+            <button id="close-settings-btn" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="font-serif text-3xl text-gold-gradient font-semibold mb-2">Настроить под себя</h3>
+            <p class="text-xs text-slate-400 mb-6">Изменения сохранятся в этом браузере.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Фото (имя файла, ссылка или загрузка)</label>
+                    <input type="text" id="event-input-image" placeholder="Например: 1000492838.jpg"
+                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm mb-2">
+                    <label class="w-full py-2.5 px-4 rounded-xl bg-white/5 border border-dashed border-gold-300/35 text-gold-200/90 hover:border-gold-300/70 transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-camera text-gold-400"></i>
+                        <span>Или загрузить фото с устройства</span>
+                        <input type="file" id="event-input-file" accept="image/*" class="hidden">
+                    </label>
+                </div>
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Текст письма (каждый абзац с новой строки)</label>
+                    <textarea id="input-letter" rows="5"
+                              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm resize-none"></textarea>
+                </div>
+                <button id="save-settings-btn"
+                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold-400 text-night-950 font-semibold text-sm hover:brightness-110 transition-all active:scale-95">
+                    Сохранить изменения
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления / редактирования события таймлайна -->
+    <div id="event-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="glass-card-strong rounded-3xl p-6 sm:p-8 w-full max-w-md relative">
+            <button id="close-event-modal-btn" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 id="event-modal-title" class="font-serif text-3xl text-gold-gradient font-semibold mb-2">Добавить событие</h3>
+            <p class="text-xs text-slate-400 mb-6">Сохранится в этом браузере. Чтобы зашить в код, отредактируй <code class="text-gold-300">DEFAULT_EVENTS</code>.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Дата</label>
+                    <input type="text" id="event-input-date" placeholder="Например: 2 июля"
+                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Название события</label>
+                    <input type="text" id="event-input-title" placeholder="Например: Губернаторский бал"
+                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Описание</label>
+                    <textarea id="event-input-desc" rows="3" placeholder="Напиши пару слов об этом дне..."
+                              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Фото (имя файла или ссылка)</label>
+                    <input type="text" id="event-input-image" placeholder="Например: 1000492838.jpg"
+                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                </div>
+                <div class="flex gap-3 pt-1">
+                    <button id="delete-event-btn" class="hidden px-4 py-3.5 rounded-xl bg-red-500/15 border border-red-400/30 text-red-300 text-sm hover:bg-red-500/25 transition-all">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <button id="save-event-btn"
+                            class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold-400 text-night-950 font-semibold text-sm hover:brightness-110 transition-all active:scale-95">
+                        Сохранить событие
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           0. ОСНОВНЫЕ ДАННЫЕ (УДОБНО РЕДАКТИРОВАТЬ ПРЯМО В КОДЕ)
+        ========================================================= */
+        const RELATIONSHIP_START = new Date('2025-02-24T22:03:00+03:00').getTime();
+
+        const DEFAULT_EVENTS = [
+            {
+                icon: 'fa-sun',
+                date: '16 мая 2025',
+                title: 'Тёплый майский вечер',
+                description: 'Просто один из тех моментов, когда рядом с тобой хорошо и спокойно.',
+                image: '1000492854.jpg'
+            },
+            {
+                icon: 'fa-heart',
+                date: '23 июня 2025',
+                title: 'День, когда вы стали ЛП',
+                description: 'Именно в этот день вы с моей сестрой официально стали лучшими подругами.',
+                image: '1000492853.jpg' // можно заменить на обрезанную версию файла
+            },
+            {
+                icon: 'fa-pizza-slice',
+                date: '11 октября 2025',
+                title: 'Уютный вечер',
+                description: 'Тёплый вечер за столом с пиццей, роллами и отличной компанией.',
+                image: '10004928521.jpg'
+            },
+            {
+                icon: 'fa-graduation-cap',
+                date: '27 июня 2026',
+                title: 'Выпускной',
+                description: 'Тёплый и запоминающийся день выпускного 2026.',
+                images: [
+                    '1000492849.jpg',
+                    '1000492850.jpg',
+                    '1000492851.jpg',
+                    '1000492848.jpg'
+                ]
+            },
+            {
+                icon: 'fa-crown',
+                date: '2 июля 2026',
+                title: 'Губернаторский бал',
+                description: 'В этот день мы были на губернаторском балу, было классно',
+                image: '1000492838.jpg'
+            },
+            {
+                icon: 'fa-location-dot',
+                date: '18 октября 2026',
+                title: 'Первая поездка в Истру',
+                description: 'В этот день мне безумно захотелось тебя увидеть — так и состоялась наша первая встреча в учебном году.',
+                image: '1000492836.jpg'
+            },
+            {
+                icon: 'fa-snowflake',
+                date: '29 ноября 2026',
+                title: 'Снова в Истре',
+                description: 'Очередная, но самая интересная встреча в Истре за этот год. Это было незабываемо.',
+                image: '1000492831.jpg'
+            }
+        ];
+
+        const DEFAULT_NAME = 'Кристина';
+        const DEFAULT_LETTER = [
+            'С Новым 2027 годом! Спасибо тебе за этот год, за все наши встречи, поездки в Истру, смех и поддержку.',
+            'С 24 февраля 2025 года каждый день рядом с тобой становится теплее и светлее. Я очень ценю всё, что между нами есть.',
+            'Пусть в 2027 году сбываются твои мечты, будет меньше поводов для грусти и больше классных дней, которые мы проведём вместе.'
+        ].join('\n');
+
+        const LOVE_REASONS = [
+            { icon: 'fa-face-smile-beam', title: 'За твою улыбку', text: 'Она моментально поднимает настроение даже в самый хмурый день.' },
+            { icon: 'fa-comments', title: 'За наши разговоры', text: 'С тобой легко говорить обо всём на свете — и просто молчать тоже хорошо.' },
+            { icon: 'fa-bolt', title: 'За твой характер', text: 'Настоящая, живая, искренняя — с тобой никогда не бывает скучно.' },
+            { icon: 'fa-hand-holding-heart', title: 'За поддержку', text: 'Ты всегда умеешь найти правильные слова, когда это действительно важно.' },
+            { icon: 'fa-camera-retro', title: 'За наши моменты', text: 'От губернаторского бала до поездок в Истру — каждый кадр хочется беречь.' },
+            { icon: 'fa-star', title: 'За то, что ты есть', text: 'Просто спасибо, что ты рядом и делаешь этот мир намного лучше.' }
+        ];
+
+        const WISHES_2027 = [
+            'Пусть в 2027 году у тебя будет ещё больше поводов смеяться от души!',
+            'Пусть все твои смелые планы на этот год сбудутся легче, чем ты ожидаешь.',
+            'Пусть каждый наш выезд и встреча будут такими же классными, как 29 ноября.',
+            'Желаю тебе море спокойствия, вдохновения и тёплых людей рядом.',
+            'Пусть 2027 принесёт много новых мест, красивых фото и ярких воспоминаний.',
+            'Пусть удача всегда идёт с тобой в ногу, а каждый день радует приятными мелочами.'
+        ];
+
+        /* =========================================================
+           1. МЕРЦАЮЩАЯ ГИРЛЯНДА СВЕРХУ
+        ========================================================= */
+        function buildGarland() {
+            const garland = document.getElementById('garland');
+            const colors = ['#fde047', '#fb7185', '#fef08a', '#f59e0b', '#e2e8f0'];
+            const count = Math.max(12, Math.floor(window.innerWidth / 70));
+
+            garland.querySelectorAll('.garland-bulb').forEach(el => el.remove());
+
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = 'garland-bulb';
+                const leftPct = (i + 0.5) * (100 / count);
+                const color = colors[i % colors.length];
+                bulb.style.left = `${leftPct}%`;
+                bulb.style.backgroundColor = color;
+                bulb.style.boxShadow = `0 0 12px 2px ${color}`;
+                bulb.style.animationDelay = `${(i * 0.27) % 2.5}s`;
+                garland.appendChild(bulb);
+            }
+        }
+        buildGarland();
+        window.addEventListener('resize', buildGarland);
+
+        /* =========================================================
+           2. ПЛАВНЫЙ СНЕГ НА CANVAS
+        ========================================================= */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowEnabled = true;
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+        resizeSnowCanvas();
+        window.addEventListener('resize', resizeSnowCanvas);
+
+        function initSnowflakes() {
+            const count = Math.min(110, Math.floor(window.innerWidth / 14));
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.4 + 0.8,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.6 + 0.25
+            }));
+        }
+        initSnowflakes();
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            if (snowEnabled) {
+                for (const flake of snowflakes) {
+                    snowCtx.beginPath();
+                    snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(255, 250, 235, ${flake.opacity})`;
+                    snowCtx.fill();
+
+                    flake.y += flake.speedY;
+                    flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.15;
+
+                    if (flake.y > snowCanvas.height + 5) {
+                        flake.y = -5;
+                        flake.x = Math.random() * snowCanvas.width;
+                    }
+                    if (flake.x > snowCanvas.width + 5) flake.x = -5;
+                    if (flake.x < -5) flake.x = snowCanvas.width + 5;
+                }
+            }
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        const toggleSnowBtn = document.getElementById('toggle-snow-btn');
+        const snowLabel = document.getElementById('snow-label');
+        const snowIcon = document.getElementById('snow-icon');
+        toggleSnowBtn.addEventListener('click', () => {
+            snowEnabled = !snowEnabled;
+            snowLabel.textContent = snowEnabled ? 'Снег: вкл' : 'Снег: выкл';
+            snowIcon.classList.toggle('opacity-40', !snowEnabled);
+        });
+
+        /* =========================================================
+           3. КОНФЕТТИ И САЛЮТ НА CANVAS
+        ========================================================= */
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        resizeFxCanvas();
+        window.addEventListener('resize', resizeFxCanvas);
+
+        function spawnConfetti(originX, originY, amount = 70) {
+            const palette = ['#fde047', '#f59e0b', '#fb7185', '#ffffff', '#c084fc'];
+            for (let i = 0; i < amount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2.5;
+                particles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.5,
+                    size: Math.random() * 5 + 3,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01,
+                    gravity: 0.14
+                });
+            }
+        }
+
+        function launchFireworks() {
+            const bursts = 4;
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const x = fxCanvas.width * (0.2 + Math.random() * 0.6);
+                    const y = fxCanvas.height * (0.18 + Math.random() * 0.35);
+                    spawnConfetti(x, y, 55);
+                }, i * 260);
+            }
+        }
+
+        function animateFx() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.globalAlpha = p.alpha;
+                fxCtx.fillStyle = p.color;
+                fxCtx.beginPath();
+                fxCtx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+                fxCtx.fill();
+            }
+            fxCtx.globalAlpha = 1;
+            requestAnimationFrame(animateFx);
+        }
+        animateFx();
+
+        /* =========================================================
+           4. ОБРАТНЫЙ ОТСЧЁТ ДО 2027 ГОДА
+        ========================================================= */
+        const target2027 = new Date('2027-01-01T00:00:00+03:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = target2027 - now;
+            const container = document.getElementById('countdown-container');
+            const arrived = document.getElementById('new-year-arrived');
+
+            if (diff <= 0) {
+                container.classList.add('hidden');
+                arrived.classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* =========================================================
+           5. ЖИВОЙ СЧЁТЧИК ОТНОШЕНИЙ («МЫ ВМЕСТЕ УЖЕ»)
+        ========================================================= */
+        function updateRelationshipCounter() {
+            const now = Date.now();
+            const diff = Math.max(0, now - RELATIONSHIP_START);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('rel-days').textContent = days;
+            document.getElementById('rel-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('rel-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('rel-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateRelationshipCounter();
+        setInterval(updateRelationshipCounter, 1000);
+
+        /* =========================================================
+           6. ПЕРСОНАЛИЗАЦИЯ И ИНТЕРАКТИВНЫЙ КОНВЕРТ
+        ========================================================= */
+        function getSavedName() {
+            return localStorage.getItem('ny2027_name') || DEFAULT_NAME;
+        }
+
+        function getSavedLetter() {
+            return localStorage.getItem('ny2027_letter') || DEFAULT_LETTER;
+        }
+
+        function applyPersonalization() {
+            const name = getSavedName();
+            const letter = getSavedLetter();
+
+            document.getElementById('display-name').textContent = name;
+            document.getElementById('letter-name').textContent = name;
+            document.title = `С Новым 2027 годом, ${name}! ✨`;
+
+            const letterBody = document.getElementById('letter-body');
+            letterBody.innerHTML = '';
+            letter.split('\n').filter(line => line.trim() !== '').forEach(line => {
+                const p = document.createElement('p');
+                p.textContent = line;
+                letterBody.appendChild(p);
+            });
+        }
+        applyPersonalization();
+
+        const envelopeWrapper = document.getElementById('envelope-wrapper');
+        const envelopeBox = document.getElementById('envelope-box');
+        const envelopeHint = document.getElementById('envelope-hint');
+        let isEnvelopeOpen = false;
+
+        envelopeBox.addEventListener('click', () => {
+            if (!isEnvelopeOpen) {
+                isEnvelopeOpen = true;
+                envelopeWrapper.classList.add('envelope-open');
+                envelopeHint.textContent = 'С Новым 2027 годом! ✨';
+                const rect = envelopeBox.getBoundingClientRect();
+                spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+            }
+        });
+
+        /* =========================================================
+           7. ТАЙМЛАЙН «НАШИ ГЛАВНЫЕ СОБЫТИЯ»
+        ========================================================= */
+        const timelineContainer = document.getElementById('timeline-container');
+        const addEventBtn = document.getElementById('add-event-btn');
+        const eventModal = document.getElementById('event-modal');
+        const eventModalTitle = document.getElementById('event-modal-title');
+        const closeEventModalBtn = document.getElementById('close-event-modal-btn');
+        const saveEventBtn = document.getElementById('save-event-btn');
+        const deleteEventBtn = document.getElementById('delete-event-btn');
+        const eventInputDate = document.getElementById('event-input-date');
+        const eventInputTitle = document.getElementById('event-input-title');
+        const eventInputDesc = document.getElementById('event-input-desc');
+        const eventInputImage = document.getElementById('event-input-image');
+        const eventInputFile = document.getElementById('event-input-file');
+
+        let editingEventIndex = null;
+
+        eventInputFile.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                eventInputImage.value = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            eventInputFile.value = '';
+        });
+
+        function getEvents() {
+            const saved = localStorage.getItem('ny2027_events');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                } catch (e) {
+                    console.warn('Ошибка чтения событий из localStorage:', e);
+                }
+            }
+            return DEFAULT_EVENTS.map(ev => ({ ...ev }));
+        }
+
+        function saveEvents(events) {
+            localStorage.setItem('ny2027_events', JSON.stringify(events));
+        }
+
+        function renderTimeline() {
+            const events = getEvents();
+            timelineContainer.innerHTML = '';
+
+            events.forEach((ev, idx) => {
+                const isEven = idx % 2 === 0;
+                const row = document.createElement('div');
+                row.className = 'relative flex items-start md:items-center';
+
+                // Нормализация списка изображений (поддержка массива images и одиночного image / photo)
+                const photos = Array.isArray(ev.images) && ev.images.length > 0
+                    ? ev.images.filter(Boolean)
+                    : ((ev.image || ev.photo) ? [ev.image || ev.photo] : []);
+
+                let imageBlock = '';
+                if (photos.length === 1) {
+                    const photoSrc = photos[0];
+                    const displayFileName = photoSrc.startsWith('data:') ? 'загруженное фото' : photoSrc;
+                    imageBlock = `
+                        <div class="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-night-900/60 aspect-[4/3] relative">
+                            <img src="${photoSrc}" alt="${ev.title}"
+                                 class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                            <div class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-white/[0.04] backdrop-blur-md">
+                                <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-gold-300/30 flex items-center justify-center text-gold-300 text-lg mb-3">
+                                    <i class="fa-solid fa-camera"></i>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gold-200/90 font-medium mb-1">Фото: ${displayFileName}</p>
+                                <p class="text-[11px] text-slate-400">Положи файл рядом с HTML, чтобы оно отобразилось</p>
+                            </div>
+                        </div>`;
+                } else if (photos.length > 1) {
+                    const slidesHtml = photos.map((src, sIdx) => {
+                        const displayFileName = src.startsWith('data:') ? `фото ${sIdx + 1}` : src;
+                        return `
+                            <div class="carousel-slide ${sIdx === 0 ? '' : 'hidden'} w-full h-full relative" data-slide="${sIdx}">
+                                <img src="${src}" alt="${ev.title} — фото ${sIdx + 1}"
+                                     class="w-full h-full object-cover object-center transition-opacity duration-300"
+                                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                                <div class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-white/[0.04] backdrop-blur-md">
+                                    <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-gold-300/30 flex items-center justify-center text-gold-300 text-lg mb-3">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-gold-200/90 font-medium mb-1">Фото: ${displayFileName}</p>
+                                    <p class="text-[11px] text-slate-400">Положи файл рядом с HTML, чтобы оно отобразилось</p>
+                                </div>
+                            </div>`;
+                    }).join('');
+
+                    const dotsHtml = photos.map((_, dIdx) => `
+                        <button type="button" class="carousel-dot h-2 rounded-full transition-all ${dIdx === 0 ? 'w-5 bg-gold-300' : 'w-2 bg-white/40 hover:bg-white/70'}"
+                                data-dot="${dIdx}" aria-label="Слайд ${dIdx + 1}"></button>
+                    `).join('');
+
+                    imageBlock = `
+                        <div class="timeline-carousel mt-4 overflow-hidden rounded-2xl border border-white/10 bg-night-900/60 aspect-[4/3] relative group/carousel" data-current="0" data-total="${photos.length}">
+                            <div class="w-full h-full relative">
+                                ${slidesHtml}
+                            </div>
+
+                            <!-- Счётчик слайдов -->
+                            <div class="carousel-counter absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] text-gold-200 font-medium z-10">
+                                1 / ${photos.length}
+                            </div>
+
+                            <!-- Кнопки влево / вправо -->
+                            <button type="button" class="carousel-prev absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 border border-white/15 text-white flex items-center justify-center transition-all active:scale-95 z-10" aria-label="Предыдущее фото">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" class="carousel-next absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 border border-white/15 text-white flex items-center justify-center transition-all active:scale-95 z-10" aria-label="Следующее фото">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+
+                            <!-- Точки-индикаторы -->
+                            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-sm z-10">
+                                ${dotsHtml}
+                            </div>
+                        </div>`;
+                }
+
+                row.innerHTML = `
+                    <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-night-900 border-2 border-gold-400 flex items-center justify-center text-gold-300 text-xs shadow-[0_0_16px_rgba(250,204,21,0.45)] z-10 mt-4 md:mt-0">
+                        <i class="fa-solid ${ev.icon || 'fa-heart'}"></i>
+                    </div>
+
+                    <div class="pl-14 md:pl-0 w-full md:w-[calc(50%-2rem)] ${isEven ? 'md:mr-auto md:pr-2' : 'md:ml-auto md:pl-2'}">
+                        <div class="glass-card rounded-3xl p-5 sm:p-6 hover:border-gold-300/50 transition-all group relative">
+                            <button class="edit-event-btn absolute top-4 right-4 text-slate-400 hover:text-gold-300 transition-colors opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
+                                    data-index="${idx}" title="Редактировать событие">
+                                <i class="fa-solid fa-pen-to-square text-sm"></i>
+                            </button>
+                            <span class="inline-block text-[11px] uppercase tracking-[0.18em] text-gold-300/90 mb-2">
+                                ${ev.date}
+                            </span>
+                            <h3 class="font-serif text-2xl text-white font-semibold mb-2 pr-6">${ev.title}</h3>
+                            <p class="text-slate-300/90 text-sm font-light leading-relaxed">${ev.description}</p>
+                            ${imageBlock}
+                        </div>
+                    </div>
+                `;
+                timelineContainer.appendChild(row);
+            });
+
+            // Инициализация каруселей
+            document.querySelectorAll('.timeline-carousel').forEach(carousel => {
+                const slides = carousel.querySelectorAll('.carousel-slide');
+                const dots = carousel.querySelectorAll('.carousel-dot');
+                const counter = carousel.querySelector('.carousel-counter');
+                const prevBtn = carousel.querySelector('.carousel-prev');
+                const nextBtn = carousel.querySelector('.carousel-next');
+                const total = slides.length;
+
+                function goToSlide(targetIdx) {
+                    const nextIdx = (targetIdx + total) % total;
+                    carousel.setAttribute('data-current', String(nextIdx));
+
+                    slides.forEach((s, i) => s.classList.toggle('hidden', i !== nextIdx));
+                    dots.forEach((d, i) => {
+                        d.classList.toggle('w-5', i === nextIdx);
+                        d.classList.toggle('bg-gold-300', i === nextIdx);
+                        d.classList.toggle('w-2', i !== nextIdx);
+                        d.classList.toggle('bg-white/40', i !== nextIdx);
+                    });
+                    if (counter) counter.textContent = `${nextIdx + 1} / ${total}`;
+                }
+
+                prevBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    goToSlide(Number(carousel.getAttribute('data-current')) - 1);
+                });
+                nextBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    goToSlide(Number(carousel.getAttribute('data-current')) + 1);
+                });
+                dots.forEach(dot => {
+                    dot.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        goToSlide(Number(dot.getAttribute('data-dot')));
+                    });
+                });
+            });
+
+            document.querySelectorAll('.edit-event-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openEventModal(Number(btn.getAttribute('data-index')));
+                });
+            });
+        }
+
+        function openEventModal(index = null) {
+            editingEventIndex = index;
+            if (index !== null) {
+                const ev = getEvents()[index];
+                eventModalTitle.textContent = 'Редактировать событие';
+                eventInputDate.value = ev.date;
+                eventInputTitle.value = ev.title;
+                eventInputDesc.value = ev.description;
+                eventInputImage.value = ev.photo || ev.image || '';
+                deleteEventBtn.classList.remove('hidden');
+            } else {
+                eventModalTitle.textContent = 'Добавить событие';
+                eventInputDate.value = '';
+                eventInputTitle.value = '';
+                eventInputDesc.value = '';
+                eventInputImage.value = '';
+                deleteEventBtn.classList.add('hidden');
+            }
+            eventModal.classList.remove('hidden');
+            eventModal.classList.add('flex');
+        }
+
+        function closeEventModal() {
+            eventModal.classList.add('hidden');
+            eventModal.classList.remove('flex');
+        }
+
+        addEventBtn.addEventListener('click', () => openEventModal(null));
+        closeEventModalBtn.addEventListener('click', closeEventModal);
+
+        saveEventBtn.addEventListener('click', () => {
+            const date = eventInputDate.value.trim();
+            const title = eventInputTitle.value.trim();
+            const description = eventInputDesc.value.trim();
+            const image = eventInputImage.value.trim();
+            if (!date || !title) return;
+
+            const events = getEvents();
+            if (editingEventIndex !== null) {
+                events[editingEventIndex] = {
+                    ...events[editingEventIndex],
+                    date,
+                    title,
+                    description: description || 'Хорошее воспоминание.',
+                    photo: image
+                };
+            } else {
+                events.push({
+                    icon: 'fa-star',
+                    date,
+                    title,
+                    description: description || 'Хорошее воспоминание.',
+                    photo: image
+                });
+            }
+            saveEvents(events);
+            renderTimeline();
+            closeEventModal();
+        });
+
+        deleteEventBtn.addEventListener('click', () => {
+            if (editingEventIndex === null) return;
+            const events = getEvents();
+            events.splice(editingEventIndex, 1);
+            saveEvents(events);
+            renderTimeline();
+            closeEventModal();
+        });
+
+        renderTimeline();
+
+        /* =========================================================
+           8. ФЛИП-КАРТОЧКИ «ЗА ЧТО Я ТЕБЯ ЛЮБЛЮ»
+        ========================================================= */
+        const loveCardsGrid = document.getElementById('love-cards-grid');
+        LOVE_REASONS.forEach((reason, idx) => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.innerHTML = `
+                <div class="flip-card-inner">
+                    <div class="flip-face glass-card flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-gold-300/30 flex items-center justify-center text-gold-300 text-xl mb-4">
+                            <i class="fa-solid ${reason.icon}"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white font-semibold">${reason.title}</h3>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-gold-300/60 mt-2">0${idx + 1}</span>
+                    </div>
+                    <div class="flip-face flip-back glass-card-strong border-gold-300/40 flex flex-col items-center justify-center p-6 text-center">
+                        <i class="fa-solid fa-heart text-gold-400/80 mb-3"></i>
+                        <p class="text-slate-200 text-sm sm:text-base font-light leading-relaxed">${reason.text}</p>
+                    </div>
+                </div>
+            `;
+            card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+            loveCardsGrid.appendChild(card);
+        });
+
+        /* =========================================================
+           9. ГАЛЕРЕЯ «НАШИ МОМЕНТЫ» (LOCALSTORAGE)
+        ========================================================= */
+        const galleryUpload = document.getElementById('gallery-upload');
+        const galleryGrid = document.getElementById('gallery-grid');
+        const galleryEmpty = document.getElementById('gallery-empty');
+
+        function getGalleryPhotos() {
+            try {
+                return JSON.parse(localStorage.getItem('ny2027_gallery') || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveGalleryPhotos(photos) {
+            try {
+                localStorage.setItem('ny2027_gallery', JSON.stringify(photos));
+            } catch (e) {
+                console.warn('Недостаточно места в localStorage для фото:', e);
+            }
+        }
+
+        function renderGallery() {
+            const photos = getGalleryPhotos();
+            galleryGrid.innerHTML = '';
+            galleryEmpty.classList.toggle('hidden', photos.length > 0);
+
+            photos.forEach((src, idx) => {
+                const item = document.createElement('div');
+                item.className = 'glass-card rounded-3xl overflow-hidden relative group';
+                item.innerHTML = `
+                    <img src="${src}" alt="Наш момент ${idx + 1}" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <button class="delete-photo-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white/80 hover:text-red-300 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
+                            data-index="${idx}" title="Удалить фото">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                galleryGrid.appendChild(item);
+            });
+
+            document.querySelectorAll('.delete-photo-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-index'));
+                    const photos = getGalleryPhotos();
+                    photos.splice(idx, 1);
+                    saveGalleryPhotos(photos);
+                    renderGallery();
+                });
+            });
+        }
+
+        galleryUpload.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const photos = getGalleryPhotos();
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    photos.push(ev.target.result);
+                    saveGalleryPhotos(photos);
+                    renderGallery();
+                };
+                reader.readAsDataURL(file);
+            });
+            galleryUpload.value = '';
+        });
+
+        renderGallery();
+
+        /* =========================================================
+           10. ФИНАЛЬНАЯ КНОПКА С САЛЮТОМ И ПОЖЕЛАНИЕМ
+        ========================================================= */
+        const wishBtn = document.getElementById('wish-btn');
+        const wishOutput = document.getElementById('wish-output');
+        const wishText = document.getElementById('wish-text');
+
+        wishBtn.addEventListener('click', () => {
+            launchFireworks();
+            const randomWish = WISHES_2027[Math.floor(Math.random() * WISHES_2027.length)];
+            wishText.textContent = randomWish;
+            wishOutput.classList.remove('hidden');
+        });
+
+        /* =========================================================
+           11. МОДАЛЬНОЕ ОКНО НАСТРОЕК
+        ========================================================= */
+        const settingsModal = document.getElementById('settings-modal');
+        const openSettingsBtn = document.getElementById('open-settings-btn');
+        const closeSettingsBtn = document.getElementById('close-settings-btn');
+        const saveSettingsBtn = document.getElementById('save-settings-btn');
+        const inputName = document.getElementById('input-name');
+        const inputLetter = document.getElementById('input-letter');
+
+        openSettingsBtn.addEventListener('click', () => {
+            inputName.value = getSavedName();
+            inputLetter.value = getSavedLetter();
+            settingsModal.classList.remove('hidden');
+            settingsModal.classList.add('flex');
+        });
+
+        function closeSettings() {
+            settingsModal.classList.add('hidden');
+            settingsModal.classList.remove('flex');
+        }
+        closeSettingsBtn.addEventListener('click', closeSettings);
+
+        saveSettingsBtn.addEventListener('click', () => {
+            const newName = inputName.value.trim() || DEFAULT_NAME;
+            const newLetter = inputLetter.value.trim() || DEFAULT_LETTER;
+            localStorage.setItem('ny2027_name', newName);
+            localStorage.setItem('ny2027_letter', newLetter);
+            applyPersonalization();
+            closeSettings();
+        });
+
+        /* =========================================================
+           12. АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ ПРИ СКРОЛЛЕ
+        ========================================================= */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        
+    </script>
+    <!-- === СЕКРЕТНЫЙ КВЕСТ В СТИЛЕ AC2 === -->
+<style>
+  #ac2-trigger {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900;
+    background: rgba(10, 12, 16, 0.78);
+    color: #e6c27a;
+    border: 1px solid rgba(230, 194, 122, 0.45);
+    padding: 8px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+  }
+  #ac2-trigger:hover {
+    background: rgba(25, 20, 10, 0.95);
+    border-color: #f5d380;
+    box-shadow: 0 0 12px rgba(245, 211, 128, 0.35);
+  }
+
+  
+    #ac2-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: radial-gradient(circle at center, rgba(18, 22, 28, 0.96), rgba(4, 6, 8, 0.99));
+    color: #e8e6e1;
+    font-family: 'Courier New', monospace;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 16px 80px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #ac2-overlay.active { display: flex; }
+
+  .ac2-box {
+    width: 100%;
+    max-width: 920px;
+    border: 1px solid rgba(230, 194, 122, 0.4);
+    background: rgba(10, 13, 18, 0.92);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 24px rgba(230, 194, 122, 0.06);
+    padding: 20px;
+    margin: auto 0;
+    border-radius: 6px;
+    position: relative;
+  }
+
+  .ac2-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #b7bec7;
+  }
+
+  .ac2-controls button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #d4d8dd;
+    padding: 4px 10px;
+    margin-left: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+  }
+  .ac2-controls button:hover { border-color: #f5d380; color: #f5d380; }
+
+  .ac2-status {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+  }
+  .ac2-red { color: #ff4d4d; font-weight: bold; }
+  .ac2-gold { color: #f5d380; font-weight: bold; }
+  .ac2-green { color: #5ce69a; font-weight: bold; }
+
+  .ac2-hint {
+    text-align: center;
+    font-size: 16px;
+    margin: 10px 0 18px;
+    letter-spacing: 1px;
+  }
+
+  .ac2-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 720px) {
+    #ac2-overlay {
+      padding: 12px 10px 90px;
+    }
+    .ac2-box {
+      padding: 12px;
+      margin: 0 auto;
+    }
+    .ac2-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+  }
+  @media (max-width: 720px) {
+    .ac2-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .ac2-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #000;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ac2-card:hover { transform: scale(1.03); border-color: rgba(245, 211, 128, 0.65); }
+  .ac2-card.selected {
+    border-color: #f5d380;
+    box-shadow: 0 0 14px rgba(245, 211, 128, 0.7);
+  }
+  .ac2-card.wrong {
+    border-color: #ff4d4d;
+    box-shadow: 0 0 14px rgba(255, 77, 77, 0.8);
+    animation: ac2-shake 0.35s;
+  }
+  .ac2-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Разворот двух повёрнутых фоток */
+  .ac2-rot-90 { transform: rotate(90deg) scale(1.34); }
+  .ac2-rot-270 { transform: rotate(-90deg) scale(1.34); }
+
+  @keyframes ac2-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
+
+  .ac2-slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0 18px;
+  }
+  .ac2-slot {
+    width: 56px;
+    height: 74px;
+    border: 1px dashed rgba(245, 211, 128, 0.45);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+  }
+  .ac2-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+  .ac2-btn {
+    display: inline-block;
+    background: rgba(245, 211, 128, 0.14);
+    border: 1px solid #f5d380;
+    color: #f5d380;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .ac2-btn:hover { background: rgba(245, 211, 128, 0.28); }
+
+  .ac2-input {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(245, 211, 128, 0.5);
+    color: #fff;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    width: 240px;
+    max-width: 100%;
+    border-radius: 3px;
+    margin: 10px 0;
+  }
+
+  .ac2-msg {
+    min-height: 22px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .ac2-prize {
+    border: 1px solid rgba(92, 230, 154, 0.55);
+    background: rgba(16, 40, 28, 0.45);
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .ac2-code {
+    display: inline-block;
+    margin: 12px 0;
+    padding: 10px 18px;
+    background: #0b0f14;
+    border: 1px dashed #5ce69a;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #5ce69a;
+  }
+</style>
+
+<button id="ac2-trigger">[!] НАЙДЕН СЕКРЕТНЫЙ ФАЙЛ</button>
+
+<div id="ac2-overlay">
+  <div class="ac2-box">
+    <div class="ac2-topbar">
+      <span id="ac2-header-label">АНИМУС // СЕКРЕТНЫЙ ФАЙЛ</span>
+      <div class="ac2-controls">
+        <button id="ac2-mute-btn">🔊 ЗВУК</button>
+        <button id="ac2-close-btn">✕ ЗАКРЫТЬ</button>
+      </div>
+    </div>
+
+    <div id="ac2-content"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // === НАСТРОЙКИ (ПОМЕНЯЙ ПОД СЕБЯ) ===
+  const SECRET_PASSWORD = 'СЛАДКИЙ ПУПС'; // пароль (без учёта регистра)
+  const OZON_CODE = 'V6ET-G8RA-EVV'; // потом заменишь на настоящий код
+
+  // === ЗВУКИ (должны лежать в той же папке, что и HTML) ===
+  const sfx = {
+    start: new Audio('Начало.mp3'),
+    open: new Audio('Файл открыт.mp3'),
+    ambient: new Audio('Эмбиент.mp3'),
+    click: new Audio('Клик.mp3'),
+    error: new Audio('Ошибка.mp3'),
+    solved: new Audio('Головоломка решена.mp3'),
+    passPrompt: new Audio('ввести пароль(после задачи).mp3'),
+    reward: new Audio('Награда.mp3')
+  };
+  sfx.ambient.loop = true;
+  sfx.ambient.volume = 0.25;
+
+  let muted = false;
+  function play(audio) {
+    if (muted || !audio) return;
+    try {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    } catch (_) {}
+  }
+
+  // === ФОТО ДЛЯ РАУНДА 1 (5 уличных правильных из 10) ===
+  const ROUND1_PHOTOS = [
+    { src: 'photo_1_2026-12-19_13-36-06.jpg', correct: false },
+    { src: 'photo_2_2026-12-19_13-36-06.jpg', correct: true },
+    { src: 'photo_3_2026-12-19_13-36-06.jpg', correct: false },
+    { src: 'photo_2026-12-19_13-28-53.jpg', correct: true, rot: 'ac2-rot-270' },
+    { src: 'photo_2026-12-19_13-28-57.jpg', correct: false },
+    { src: 'photo_2026-12-19_13-42-05.jpg', correct: true },
+    { src: 'RviHVEAoDGzF2ZqDHB-jR_aZG5UOxarY9E07NanZ_yErciQ2N9e2GaU0Cayn4gfIn_xWGopg6Y-QR8KIYNzHR1Zp.jpg', correct: false },
+    { src: 'M2IBBx6Ta8AHqBUB1U-Ck-xROf6DokFgBQXp9pl61LKlMJ6Gxikz1-LlDhtYy2yXuohzkAtTVki_OXYpoUt5KohZg07fZQ.jpg', correct: true },
+    { src: 'gOtz1J-qiSKd78o21XOQ675U5hhwq0kSwQVtqz2xmJsi_EstJZaTTF-TkWzg8MsXVOvz_cDuoD_okf9asHHNGqIX.jpg', correct: true },
+    { src: 'vw0gZxcCzMn86RTkj7H3OBmFdf23Bd8GEHooKR0snRYUdqGjxrvLopFlLgiW1QQc1fQqYn0okEKBmv27f8eYmtzliqm3vw.jpg', correct: false }
+  ];
+
+  // === ФОТО ДЛЯ РАУНДА 2 (любые 5 её фото правильные, «семёрка» — приманка) ===
+  const ROUND2_PHOTOS = [
+    { src: 'photo_1_2026-12-19_13-36-06.jpg', correct: true },
+    { src: 'photo_2_2026-12-19_13-36-06.jpg', correct: true },
+    { src: 'photo_2026-12-19_13-28-53.jpg', correct: true, rot: 'ac2-rot-270'},
+    { src: 'photo_2026-12-19_13-28-57.jpg', correct: true },
+    { src: '1000492845.jpg', correct: false, decoyMsg: 'ОШИБКА: автокультура подождёт! Это не Кристина 😅' },
+    { src: 'RviHVEAoDGzF2ZqDHB-jR_aZG5UOxarY9E07NanZ_yErciQ2N9e2GaU0Cayn4gfIn_xWGopg6Y-QR8KIYNzHR1Zp.jpg', correct: true },
+    { src: 'M2IBBx6Ta8AHqBUB1U-Ck-xROf6DokFgBQXp9pl61LKlMJ6Gxikz1-LlDhtYy2yXuohzkAtTVki_OXYpoUt5KohZg07fZQ.jpg', correct: true
+
+     },
+    { src: 'gOtz1J-qiSKd78o21XOQ675U5hhwq0kSwQVtqz2xmJsi_EstJZaTTF-TkWzg8MsXVOvz_cDuoD_okf9asHHNGqIX.jpg', correct: true },
+    { src: '1000492849.jpg', correct: true },
+    { src: 'photo_2026-12-19_15-32-43.jpg', correct: true }
+  ];
+
+  const overlay = document.getElementById('ac2-overlay');
+  const content = document.getElementById('ac2-content');
+  const trigger = document.getElementById('ac2-trigger');
+  const muteBtn = document.getElementById('ac2-mute-btn');
+  const closeBtn = document.getElementById('ac2-close-btn');
+
+  let puzzleSolved = false;
+  let selected = [];
+
+  trigger.addEventListener('click', () => {
+    overlay.classList.add('active');
+    play(sfx.start);
+    if (!muted) sfx.ambient.play().catch(() => {});
+    renderPasswordGate();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    overlay.classList.remove('active');
+    sfx.ambient.pause();
+  });
+
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    muteBtn.textContent = muted ? '🔇 БЕЗ ЗВУКА' : '🔊 ЗВУК';
+    if (muted) sfx.ambient.pause();
+    else if (overlay.classList.contains('active')) sfx.ambient.play().catch(() => {});
+  });
+
+  function renderPasswordGate() {
+    content.innerHTML = `
+      <div style="text-align:center; padding: 24px 0;">
+        <div class="ac2-status ${puzzleSolved ? 'ac2-green' : 'ac2-red'}">
+          ${puzzleSolved ? 'ДОСТУП ОТКРЫТ // ВВЕДИТЕ ПАРОЛЬ' : 'ДОСТУП ЗАПРЕЩЁН'}
+        </div>
+        ${puzzleSolved ? `<p style="color:#f5d380; font-size:14px;">Найденный пароль: <b>${SECRET_PASSWORD}</b></p>` : '<p style="color:#b7bec7; font-size:14px;">Для расшифровки файла требуется пароль.</p>'}
+        <div>
+          <input id="ac2-pass-input" class="ac2-input" type="text" placeholder="Введите пароль..." autocomplete="off">
+        </div>
+        <div style="margin-top:10px;">
+          <button id="ac2-pass-submit" class="ac2-btn">ВОЙТИ</button>
+        </div>
+        ${puzzleSolved ? '' : `<div style="margin-top:18px;"><button id="ac2-learn-pass" style="background:none;border:none;color:#f5d380;text-decoration:underline;cursor:pointer;font-family:inherit;">Узнать пароль</button></div>`}
+        <div id="ac2-msg" class="ac2-msg ac2-red"></div>
+      </div>
+    `;
+
+    const input = document.getElementById('ac2-pass-input');
+    const msg = document.getElementById('ac2-msg');
+
+    document.getElementById('ac2-pass-submit').addEventListener('click', () => {
+      if (input.value.trim().toLowerCase() === SECRET_PASSWORD.toLowerCase()) {
+        sfx.ambient.pause();
+        play(sfx.reward);
+        renderReward();
+      } else {
+        play(sfx.error);
+        msg.textContent = 'ОШИБКА: неверный пароль!';
+      }
+    });
+
+    const learnBtn = document.getElementById('ac2-learn-pass');
+    if (learnBtn) {
+      learnBtn.addEventListener('click', () => {
+        play(sfx.open);
+        renderRound(1);
+      });
+    }
+  }
+
+  function renderRound(round) {
+    selected = [];
+    const photos = round === 1 ? ROUND1_PHOTOS : ROUND2_PHOTOS;
+    const hintHtml = round === 1
+      ? 'РАУНД 1/2: ВЫБЕРИ ВСЕ 5 ФОТО, ГДЕ ОНА <span class="ac2-red">ВНЕ ПОМЕЩЕНИЯ</span>'
+      : 'РАУНД 2/2: ВЫБЕРИ 5 КАДРОВ, ГДЕ КРИСТИНА <span class="ac2-gold">САМАЯ КРАСИВАЯ</span>';
+
+    content.innerHTML = `
+      <div class="ac2-hint">${hintHtml}</div>
+      <div class="ac2-grid" id="ac2-grid"></div>
+      <div class="ac2-slots" id="ac2-slots">
+        ${'<div class="ac2-slot"></div>'.repeat(5)}
+      </div>
+      <div style="text-align:center;">
+        <button id="ac2-verify" class="ac2-btn">ПРОВЕРИТЬ (0 / 5)</button>
+      </div>
+      <div id="ac2-msg" class="ac2-msg"></div>
+    `;
+
+    const grid = document.getElementById('ac2-grid');
+    const slots = document.getElementById('ac2-slots');
+    const verifyBtn = document.getElementById('ac2-verify');
+    const msg = document.getElementById('ac2-msg');
+
+    function updateSlots() {
+      const slotEls = slots.querySelectorAll('.ac2-slot');
+      slotEls.forEach((el, i) => {
+        const item = selected[i];
+        el.innerHTML = item ? `<img src="${item.src}" class="${item.rot || ''}" alt="">` : '';
+      });
+      verifyBtn.textContent = `ПРОВЕРИТЬ (${selected.length} / 5)`;
+    }
+
+    photos.forEach((p, idx) => {
+      const card = document.createElement('div');
+      card.className = 'ac2-card';
+      card.innerHTML = `<img src="${p.src}" class="${p.rot || ''}" alt="photo ${idx + 1}">`;
+      card.addEventListener('click', () => {
+        play(sfx.click);
+        const exists = selected.findIndex(x => x.idx === idx);
+        if (exists !== -1) {
+          selected.splice(exists, 1);
+          card.classList.remove('selected');
+        } else {
+          if (selected.length >= 5) return;
+          selected.push({ ...p, idx });
+          card.classList.add('selected');
+        }
+        msg.textContent = '';
+        updateSlots();
+      });
+      grid.appendChild(card);
+    });
+
+    verifyBtn.addEventListener('click', () => {
+      if (selected.length !== 5) {
+        play(sfx.error);
+        msg.className = 'ac2-msg ac2-red';
+        msg.textContent = 'Нужно выбрать ровно 5 фотографий!';
+        return;
+      }
+
+      const decoy = selected.find(x => x.decoyMsg);
+      const allCorrect = selected.every(x => x.correct);
+
+      if (!allCorrect) {
+        play(sfx.error);
+        msg.className = 'ac2-msg ac2-red';
+        msg.textContent = decoy ? decoy.decoyMsg : 'ОШИБКА: найдены лишние кадры. Попробуй ещё раз!';
+        const cards = grid.querySelectorAll('.ac2-card');
+        selected.forEach(x => {
+          if (!x.correct) cards[x.idx].classList.add('wrong');
+        });
+        setTimeout(() => {
+          cards.forEach(c => c.classList.remove('wrong'));
+        }, 600);
+        return;
+      }
+
+      play(sfx.solved);
+      if (round === 1) {
+        msg.className = 'ac2-msg ac2-green';
+        msg.textContent = 'РАУНД 1 ПРОЙДЕН! Переход ко второму этапу...';
+        setTimeout(() => renderRound(2), 1100);
+      } else {
+        puzzleSolved = true;
+        msg.className = 'ac2-msg ac2-green';
+        msg.textContent = 'PASSCODE FOUND // ФАЙЛ РАСШИФРОВАН!';
+        setTimeout(() => {
+          play(sfx.passPrompt);
+          renderPasswordGate();
+        }, 1200);
+      }
+    });
+  }
+
+  function renderReward() {
+    content.innerHTML = `
+      <div class="ac2-status ac2-green">ФАЙЛ РАСШИФРОВАН // НАГРАДА ПОЛУЧЕНА</div>
+      <div class="ac2-prize">
+        <p style="font-size:18px; margin:0 0 8px;">Ого, ты нашла секрет и взломала систему! 🎉</p>
+        <p style="color:#d4d8dd; margin:0;">Держи свой новогодний подарок — сертификат на <b>Ozon</b>:</p>
+        <div id="ac2-code-val" class="ac2-code">${OZON_CODE}</div>
+        <div>
+          <button id="ac2-copy-btn" class="ac2-btn">СКОПИРОВАТЬ КОД</button>
+        </div>
+        <div id="ac2-copy-msg" class="ac2-msg ac2-green"></div>
+      </div>
+    `;
+
+    document.getElementById('ac2-copy-btn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(OZON_CODE).catch(() => {});
+      document.getElementById('ac2-copy-msg').textContent = 'Код скопирован!';
+    });
+  }
+})();
+</script>
+</body>
+</html>
