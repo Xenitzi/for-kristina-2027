@@ -229,12 +229,6 @@
             <i id="snow-icon" class="fa-solid fa-snowflake text-gold-300"></i>
             <span class="hidden sm:inline" id="snow-label">Снег: вкл</span>
         </button>
-        <button id="open-settings-btn"
-                class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all flex items-center gap-2 active:scale-95"
-                title="Настроить имя и письмо">
-            <i class="fa-solid fa-sliders text-gold-300"></i>
-            <span class="hidden sm:inline">Настроить</span>
-        </button>
     </header>
 
     <main class="relative z-20">
@@ -404,15 +398,6 @@
                         </p>
                     </div>
                 </div>
-
-                <!-- Кнопка добавления нового события -->
-                <div class="text-center mt-12 reveal">
-                    <button id="add-event-btn"
-                            class="glass-card px-6 py-3 rounded-full text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all inline-flex items-center gap-2 active:scale-95">
-                        <i class="fa-solid fa-plus text-gold-400"></i>
-                        <span>Добавить событие</span>
-                    </button>
-                </div>
             </div>
         </section>
 
@@ -459,6 +444,58 @@
                 </p>
             </div>
         </section>
+        <!-- 5.5 ИТОГИ 2026 ГОДА -->
+        <section id="recap-2026" class="py-20 sm:py-28 px-5 relative">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-300/80 block mb-2">Короткий срез</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-3">2026 в деталях</h2>
+                    <p class="text-slate-300/80 text-sm sm:text-base max-w-xl mx-auto">
+                        Не сухой отчёт, а то, чем реально запомнился этот год.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 reveal">
+                    <div class="glass-card rounded-3xl p-6 text-center">
+                        <div class="font-serif text-4xl text-gold-300 font-semibold mb-2">Время вместе</div>
+                        <p class="text-slate-300/90 text-sm font-light">Наши простые посиделки, встречи и тёплые вечера — в том числе в компании с моей сестрой.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-6 text-center">
+                        <div class="font-serif text-4xl text-gold-300 font-semibold mb-2">Разные города</div>
+                        <p class="text-slate-300/90 text-sm font-light">Мы разъехались и переживали, что это станет помехой. Но мы справились, и это ничего не испортило.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-6 text-center">
+                        <div class="font-serif text-4xl text-gold-300 font-semibold mb-2">Свой ритм</div>
+                        <p class="text-slate-300/90 text-sm font-light">Научились ценить простые вещи: еду на столе, долгие звонки и честный разговор.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5.7 БИНГО НА 2027 ГОД -->
+        <section id="bingo-2027" class="py-20 sm:py-28 px-5 relative">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-300/80 block mb-2">Наши планы</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-gold-gradient font-semibold mb-3">Бинго на 2027</h2>
+                    <p class="text-slate-300/80 text-sm sm:text-base max-w-xl mx-auto">
+                        Нажимай на клетки, чтобы отмечать выполненные пункты. Собери любую линию — будет салют ✨
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal" id="bingo-grid">
+                    <!-- Генерируется через JS -->
+                </div>
+
+                <div class="mt-8 text-center reveal flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <div id="bingo-progress" class="glass-card px-5 py-2.5 rounded-full text-xs sm:text-sm text-gold-200/90">
+                        Выполнено: <span id="bingo-count" class="font-semibold text-gold-300">0</span> из 9
+                    </div>
+                    <button id="bingo-reset-btn" class="glass-card px-4 py-2.5 rounded-full text-xs text-slate-400 hover:text-white hover:border-white/30 transition-all">
+                        Сбросить отметки
+                    </button>
+                </div>
+            </div>
+        </section>
 
         <!-- 6. ФИНАЛЬНЫЙ ЭКРАН: САЛЮТ И ПОЖЕЛАНИЕ -->
         <section class="py-24 sm:py-32 px-5 text-center relative">
@@ -491,83 +528,6 @@
             </div>
         </section>
     </main>
-
-    <!-- Модальное окно настроек (Имя и письмо) -->
-    <div id="settings-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-card-strong rounded-3xl p-6 sm:p-8 w-full max-w-md relative">
-            <button id="close-settings-btn" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-            <h3 class="font-serif text-3xl text-gold-gradient font-semibold mb-2">Настроить под себя</h3>
-            <p class="text-xs text-slate-400 mb-6">Изменения сохранятся в этом браузере.</p>
-
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Фото (имя файла, ссылка или загрузка)</label>
-                    <input type="text" id="event-input-image" placeholder="Например: 1000492838.jpg"
-                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm mb-2">
-                    <label class="w-full py-2.5 px-4 rounded-xl bg-white/5 border border-dashed border-gold-300/35 text-gold-200/90 hover:border-gold-300/70 transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-camera text-gold-400"></i>
-                        <span>Или загрузить фото с устройства</span>
-                        <input type="file" id="event-input-file" accept="image/*" class="hidden">
-                    </label>
-                </div>
-                <div>
-                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Текст письма (каждый абзац с новой строки)</label>
-                    <textarea id="input-letter" rows="5"
-                              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm resize-none"></textarea>
-                </div>
-                <button id="save-settings-btn"
-                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold-400 text-night-950 font-semibold text-sm hover:brightness-110 transition-all active:scale-95">
-                    Сохранить изменения
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Модальное окно добавления / редактирования события таймлайна -->
-    <div id="event-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-card-strong rounded-3xl p-6 sm:p-8 w-full max-w-md relative">
-            <button id="close-event-modal-btn" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-            <h3 id="event-modal-title" class="font-serif text-3xl text-gold-gradient font-semibold mb-2">Добавить событие</h3>
-            <p class="text-xs text-slate-400 mb-6">Сохранится в этом браузере. Чтобы зашить в код, отредактируй <code class="text-gold-300">DEFAULT_EVENTS</code>.</p>
-
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Дата</label>
-                    <input type="text" id="event-input-date" placeholder="Например: 2 июля"
-                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Название события</label>
-                    <input type="text" id="event-input-title" placeholder="Например: Губернаторский бал"
-                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Описание</label>
-                    <textarea id="event-input-desc" rows="3" placeholder="Напиши пару слов об этом дне..."
-                              class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm resize-none"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs text-gold-200 mb-1.5 uppercase tracking-wider">Фото (имя файла или ссылка)</label>
-                    <input type="text" id="event-input-image" placeholder="Например: 1000492838.jpg"
-                           class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm">
-                </div>
-                <div class="flex gap-3 pt-1">
-                    <button id="delete-event-btn" class="hidden px-4 py-3.5 rounded-xl bg-red-500/15 border border-red-400/30 text-red-300 text-sm hover:bg-red-500/25 transition-all">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
-                    <button id="save-event-btn"
-                            class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold-400 text-night-950 font-semibold text-sm hover:brightness-110 transition-all active:scale-95">
-                        Сохранить событие
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script>
         /* =========================================================
            0. ОСНОВНЫЕ ДАННЫЕ (УДОБНО РЕДАКТИРОВАТЬ ПРЯМО В КОДЕ)
@@ -923,7 +883,7 @@
 
         let editingEventIndex = null;
 
-        eventInputFile.addEventListener('change', (e) => {
+        eventInputFile?.addEventListener('change', (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -1118,19 +1078,19 @@
                 eventInputImage.value = '';
                 deleteEventBtn.classList.add('hidden');
             }
-            eventModal.classList.remove('hidden');
+            if (!eventModal) return; eventModal.classList.remove('hidden');
             eventModal.classList.add('flex');
         }
 
         function closeEventModal() {
-            eventModal.classList.add('hidden');
+            if (!eventModal) return; eventModal.classList.add('hidden');
             eventModal.classList.remove('flex');
         }
 
-        addEventBtn.addEventListener('click', () => openEventModal(null));
-        closeEventModalBtn.addEventListener('click', closeEventModal);
+        addEventBtn?.addEventListener('click', () => openEventModal(null));
+        closeEventModalBtn?.addEventListener('click', closeEventModal);
 
-        saveEventBtn.addEventListener('click', () => {
+        saveEventBtn?.addEventListener('click', () => {
             const date = eventInputDate.value.trim();
             const title = eventInputTitle.value.trim();
             const description = eventInputDesc.value.trim();
@@ -1160,7 +1120,7 @@
             closeEventModal();
         });
 
-        deleteEventBtn.addEventListener('click', () => {
+        deleteEventBtn?.addEventListener('click', () => {
             if (editingEventIndex === null) return;
             const events = getEvents();
             events.splice(editingEventIndex, 1);
@@ -1283,36 +1243,104 @@
         });
 
         /* =========================================================
-           11. МОДАЛЬНОЕ ОКНО НАСТРОЕК
+           10.5 БИНГО НА 2027 ГОД (С СОХРАНЕНИЕМ И САЛЮТОМ)
         ========================================================= */
-        const settingsModal = document.getElementById('settings-modal');
-        const openSettingsBtn = document.getElementById('open-settings-btn');
-        const closeSettingsBtn = document.getElementById('close-settings-btn');
-        const saveSettingsBtn = document.getElementById('save-settings-btn');
-        const inputName = document.getElementById('input-name');
-        const inputLetter = document.getElementById('input-letter');
+        const BINGO_ITEMS = [
+            { title: 'Вечер пиццы и роллов', text: 'Без повода, просто потому что хочется.' },
+            { title: 'Рассвет или закат вдвоём', text: 'Встретить и сделать красивое фото.' },
+            { title: 'Съездить в новое место', text: 'Куда ещё ни разу не выбирались.' },
+            { title: 'Стать ещё ближе', text: 'Попробовать в отношениях что-то новое и немного выйти за привычные рамки.' },
+            { title: 'Фильм по твоему выбору', text: 'Без споров и «давай другой».' },
+            { title: '10+ общих фото', text: 'За одну прогулку — чтобы было что добавить в таймлайн.' },
+            { title: 'Попробовать новое место', text: 'Кафе, шаурму или десерт, где ещё не были.' },
+            { title: 'Вечер без телефонов', text: 'Просто поболтать и отдохнуть вдвоём.' },
+            { title: 'Яркое лето 2027', text: 'Провести так, чтобы было о чём вспоминать весь год.' }
+        ];
 
-        openSettingsBtn.addEventListener('click', () => {
-            inputName.value = getSavedName();
-            inputLetter.value = getSavedLetter();
-            settingsModal.classList.remove('hidden');
-            settingsModal.classList.add('flex');
-        });
+        const BINGO_WIN_LINES = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
 
-        function closeSettings() {
-            settingsModal.classList.add('hidden');
-            settingsModal.classList.remove('flex');
+        const bingoGrid = document.getElementById('bingo-grid');
+        const bingoCountEl = document.getElementById('bingo-count');
+        const bingoResetBtn = document.getElementById('bingo-reset-btn');
+
+        function getBingoState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('ny2027_bingo') || '[]');
+                return Array.isArray(saved) && saved.length === 9 ? saved : Array(9).fill(false);
+            } catch {
+                return Array(9).fill(false);
+            }
         }
-        closeSettingsBtn.addEventListener('click', closeSettings);
 
-        saveSettingsBtn.addEventListener('click', () => {
-            const newName = inputName.value.trim() || DEFAULT_NAME;
-            const newLetter = inputLetter.value.trim() || DEFAULT_LETTER;
-            localStorage.setItem('ny2027_name', newName);
-            localStorage.setItem('ny2027_letter', newLetter);
-            applyPersonalization();
-            closeSettings();
+        function saveBingoState(state) {
+            localStorage.setItem('ny2027_bingo', JSON.stringify(state));
+        }
+
+        function countCompletedLines(state) {
+            return BINGO_WIN_LINES.filter(line => line.every(i => state[i])).length;
+        }
+
+        function renderBingo() {
+            if (!bingoGrid) return;
+            const state = getBingoState();
+            bingoGrid.innerHTML = '';
+
+            BINGO_ITEMS.forEach((item, idx) => {
+                const done = state[idx];
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = `glass-card rounded-3xl p-5 text-left transition-all duration-300 active:scale-95 relative overflow-hidden border ${
+                    done
+                        ? 'border-gold-300/70 bg-amber-400/15 shadow-[0_0_24px_rgba(250,204,21,0.22)]'
+                        : 'border-white/10 hover:border-gold-300/40'
+                }`;
+                cell.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="font-serif text-xl sm:text-2xl ${done ? 'text-gold-200 line-through decoration-gold-300/70' : 'text-white'} font-semibold leading-tight">
+                            ${item.title}
+                        </span>
+                        <span class="shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs transition-colors ${
+                            done
+                                ? 'bg-gold-400 border-gold-300 text-night-950'
+                                : 'border-white/25 text-transparent'
+                        }">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm ${done ? 'text-gold-100/80' : 'text-slate-300/85'} font-light leading-relaxed">
+                        ${item.text}
+                    </p>
+                `;
+                cell.addEventListener('click', () => {
+                    const prevLines = countCompletedLines(state);
+                    state[idx] = !state[idx];
+                    saveBingoState(state);
+                    const nextLines = countCompletedLines(state);
+                    renderBingo();
+                    if (nextLines > prevLines) {
+                        launchFireworks();
+                    }
+                });
+                bingoGrid.appendChild(cell);
+            });
+
+            if (bingoCountEl) {
+                bingoCountEl.textContent = state.filter(Boolean).length;
+            }
+        }
+
+        bingoResetBtn?.addEventListener('click', () => {
+            saveBingoState(Array(9).fill(false));
+            renderBingo();
         });
+
+        renderBingo();
+
+        /* 11. Настройки убраны, чтобы не мешали просмотру */
 
         /* =========================================================
            12. АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ ПРИ СКРОЛЛЕ
@@ -1326,11 +1354,155 @@
         }, { threshold: 0.12 });
 
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* =========================================================
+           13. РЕЖИМ «ДО / ПОСЛЕ НОВОГО ГОДА» + ТЕСТОВАЯ КНОПКА
+        ========================================================= */
+        (function initPostNewYearGate() {
+            const params = new URLSearchParams(window.location.search);
+            const urlPreview = params.get('preview') === '1' || window.location.hash === '#preview';
+            const isRealNewYear = Date.now() >= target2027;
+            let forceUnlocked = urlPreview || localStorage.getItem('ny2027_test_unlocked') === '1';
+
+            const trigger = document.getElementById('ac2-trigger');
+            const header = document.querySelector('header');
+            const letterSection = document.getElementById('letter-section');
+            const letterBody = document.getElementById('letter-body');
+            const envelopeHint = document.getElementById('envelope-hint');
+            const heroCta = document.querySelector('a[href="#letter-section"]');
+            const countdownContainer = document.getElementById('countdown-container');
+
+            const sectionsToLock = [
+                document.getElementById('timeline-section'),
+                document.getElementById('recap-2026'),
+                document.getElementById('bingo-2027'),
+                document.querySelector('#love-cards-grid')?.closest('section'),
+                document.querySelector('#gallery-grid')?.closest('section'),
+                document.getElementById('wish-btn')?.closest('section')
+            ].filter(Boolean);
+
+            let notice = document.getElementById('post-ny-lock-banner');
+            if (!notice && countdownContainer) {
+                notice = document.createElement('div');
+                notice.id = 'post-ny-lock-banner';
+                notice.className = 'max-w-xl mx-auto mt-6 glass-card rounded-2xl px-5 py-4 text-sm text-gold-200/90 border-gold-300/30';
+                notice.innerHTML = 'Пока рановато — основное письмо, хронология, итоги года и секретный файл откроются после боя курантов 1 января 2027 года.';
+                countdownContainer.insertAdjacentElement('afterend', notice);
+            }
+
+            let testBtn = document.getElementById('ny-test-toggle-btn');
+            if (!testBtn && header) {
+                testBtn = document.createElement('button');
+                testBtn.id = 'ny-test-toggle-btn';
+                testBtn.className = 'glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-gold-200 hover:text-white hover:border-gold-300/60 transition-all flex items-center gap-2 active:scale-95';
+                header.prepend(testBtn);
+            }
+
+            function renderLockedLetter() {
+                if (!letterBody) return;
+                letterBody.innerHTML = '';
+                const p1 = document.createElement('p');
+                p1.textContent = 'Пока рановато :) До Нового 2027 года осталось совсем немного.';
+                const p2 = document.createElement('p');
+                p2.textContent = 'Настоящее письмо, наша история, итоги года и секретный файл откроются сразу после полуночи 1 января 2027 года.';
+                const p3 = document.createElement('p');
+                p3.className = 'text-gold-200/80 text-xs sm:text-sm pt-2';
+                p3.textContent = 'Для проверки сейчас можно нажать тестовую кнопку «Открыть (тест)» в правом верхнем углу.';
+                letterBody.append(p1, p2, p3);
+            }
+
+            function applyGateState() {
+                const unlocked = isRealNewYear || forceUnlocked;
+
+                const ac2TriggerEl = document.getElementById('ac2-trigger');
+                const ac2OverlayEl = document.getElementById('ac2-overlay');
+                if (ac2TriggerEl) ac2TriggerEl.style.display = unlocked ? 'block' : 'none';
+                if (!unlocked && ac2OverlayEl) ac2OverlayEl.classList.remove('active');
+                if (notice) notice.style.display = unlocked ? 'none' : '';
+
+                sectionsToLock.forEach(sec => {
+                    sec.style.display = unlocked ? '' : 'none';
+                });
+
+                if (letterSection) {
+                    letterSection.style.display = '';
+                }
+
+                if (unlocked) {
+                    applyPersonalization();
+                    if (envelopeHint) {
+                        envelopeHint.textContent = isEnvelopeOpen
+                            ? 'С Новым 2027 годом! ✨'
+                            : 'Нажми на сургучную печать, чтобы открыть конверт ✨';
+                    }
+                    if (heroCta) {
+                        heroCta.setAttribute('href', '#letter-section');
+                        heroCta.classList.remove('opacity-90');
+                        heroCta.innerHTML = '<span>Открыть письмо</span><i class="fa-solid fa-chevron-down text-xs"></i>';
+                    }
+                } else {
+                    renderLockedLetter();
+                    if (envelopeHint) {
+                        envelopeHint.textContent = isEnvelopeOpen
+                            ? 'Пока рановато — основное письмо откроется после полуночи ✨'
+                            : 'Конверт уже здесь, но открывать его пока рановато ✨';
+                    }
+                    if (heroCta) {
+                        heroCta.setAttribute('href', '#letter-section');
+                        heroCta.classList.add('opacity-90');
+                        heroCta.innerHTML = '<i class="fa-solid fa-lock text-xs"></i><span>Заглянуть в конверт</span>';
+                    }
+                }
+
+                if (testBtn) {
+                    if (isRealNewYear) {
+                        testBtn.style.display = 'none';
+                    } else {
+                        testBtn.style.display = 'flex';
+                        testBtn.innerHTML = forceUnlocked
+                            ? '<i class="fa-solid fa-lock text-amber-300"></i><span class="hidden sm:inline">Вернуть «до НГ»</span>'
+                            : '<i class="fa-solid fa-flask text-gold-300"></i><span class="hidden sm:inline">Открыть (тест)</span>';
+                    }
+                }
+            }
+
+            // Перехватываем клик по конверту, чтобы текст письма всегда соответствовал режиму
+            const sealBtn = document.getElementById('wax-seal-btn');
+            envelopeBox?.addEventListener('click', () => {
+                const unlocked = isRealNewYear || forceUnlocked;
+                if (unlocked) {
+                    applyPersonalization();
+                    if (envelopeHint) envelopeHint.textContent = 'С Новым 2027 годом! ✨';
+                } else {
+                    renderLockedLetter();
+                    if (envelopeHint) envelopeHint.textContent = 'Пока рановато — основное письмо откроется после полуночи ✨';
+                }
+            });
+            sealBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!isEnvelopeOpen) {
+                    envelopeBox?.click();
+                }
+            });
+
+            if (testBtn) {
+                testBtn.addEventListener('click', () => {
+                    forceUnlocked = !forceUnlocked;
+                    localStorage.setItem('ny2027_test_unlocked', forceUnlocked ? '1' : '0');
+                    applyGateState();
+                    if (forceUnlocked) launchFireworks();
+                });
+            }
+
+            applyGateState();
+        })();
+
         
     </script>
     <!-- === СЕКРЕТНЫЙ КВЕСТ В СТИЛЕ AC2 === -->
 <style>
   #ac2-trigger {
+    display: none;
     position: fixed;
     right: 16px;
     bottom: 16px;
@@ -1608,7 +1780,7 @@
     { src: 'photo_2026-12-19_13-28-53.jpg', correct: true, rot: 'ac2-rot-270' },
     { src: 'photo_2026-12-19_13-28-57.jpg', correct: false },
     { src: 'photo_2026-12-19_13-42-05.jpg', correct: true },
-    { src: 'RviHVEAoDGzF2ZqDHB-jR_aZG5UOxarY9E07NanZ_yErciQ2N9e2GaU0Cayn4gfIn_xWGopg6Y-QR8KIYNzHR1Zp.jpg', correct: false },
+    { src: 'ggg.jpg', correct: false },
     { src: 'M2IBBx6Ta8AHqBUB1U-Ck-xROf6DokFgBQXp9pl61LKlMJ6Gxikz1-LlDhtYy2yXuohzkAtTVki_OXYpoUt5KohZg07fZQ.jpg', correct: true },
     { src: 'gOtz1J-qiSKd78o21XOQ675U5hhwq0kSwQVtqz2xmJsi_EstJZaTTF-TkWzg8MsXVOvz_cDuoD_okf9asHHNGqIX.jpg', correct: true },
     { src: 'vw0gZxcCzMn86RTkj7H3OBmFdf23Bd8GEHooKR0snRYUdqGjxrvLopFlLgiW1QQc1fQqYn0okEKBmv27f8eYmtzliqm3vw.jpg', correct: false }
@@ -1616,10 +1788,10 @@
 
   // === ФОТО ДЛЯ РАУНДА 2 (любые 5 её фото правильные, «семёрка» — приманка) ===
   const ROUND2_PHOTOS = [
-    { src: 'photo_1_2026-12-19_13-36-06.jpg', correct: true },
+    { src: 'wtTcbt-3qw_S3-Xsdu7uAQkQMfYUc_gf4uovbxjBkw1FToONCgJauA9MgATqWAReld7EN1_negjrIL6uG0uvFOSjAaWZSA.jpg', correct: true },
     { src: 'photo_2_2026-12-19_13-36-06.jpg', correct: true },
-    { src: 'photo_2026-12-19_13-28-53.jpg', correct: true, rot: 'ac2-rot-270'},
-    { src: 'photo_2026-12-19_13-28-57.jpg', correct: true },
+    { src: 'ppp.jpg', correct: true},
+    { src: '788thyqdLKddetxcf5cNrdbbf9w4aSXE6YJ2gb_ygclCg-KygB03pIEqCwFSGDzgLGtEUTBbEo973XGuf48ICv2-.jpg', correct: true },
     { src: '1000492845.jpg', correct: false, decoyMsg: 'ОШИБКА: автокультура подождёт! Это не Кристина 😅' },
     { src: 'RviHVEAoDGzF2ZqDHB-jR_aZG5UOxarY9E07NanZ_yErciQ2N9e2GaU0Cayn4gfIn_xWGopg6Y-QR8KIYNzHR1Zp.jpg', correct: true },
     { src: 'M2IBBx6Ta8AHqBUB1U-Ck-xROf6DokFgBQXp9pl61LKlMJ6Gxikz1-LlDhtYy2yXuohzkAtTVki_OXYpoUt5KohZg07fZQ.jpg', correct: true
@@ -1640,6 +1812,11 @@
   let selected = [];
 
   trigger.addEventListener('click', () => {
+    const isUnlockedNow = Date.now() >= new Date('2027-01-01T00:00:00+03:00').getTime()
+      || new URLSearchParams(window.location.search).get('preview') === '1'
+      || window.location.hash === '#preview'
+      || localStorage.getItem('ny2027_test_unlocked') === '1';
+    if (!isUnlockedNow) return;
     overlay.classList.add('active');
     play(sfx.start);
     if (!muted) sfx.ambient.play().catch(() => {});
@@ -1703,7 +1880,7 @@
     selected = [];
     const photos = round === 1 ? ROUND1_PHOTOS : ROUND2_PHOTOS;
     const hintHtml = round === 1
-      ? 'РАУНД 1/2: ВЫБЕРИ ВСЕ 5 ФОТО, ГДЕ ОНА <span class="ac2-red">ВНЕ ПОМЕЩЕНИЯ</span>'
+      ? 'РАУНД 1/2: ВЫБЕРИ ВСЕ 5 ФОТО, ГДЕ ТЫ <span class="ac2-red">ВНЕ ПОМЕЩЕНИЯ</span>'
       : 'РАУНД 2/2: ВЫБЕРИ 5 КАДРОВ, ГДЕ КРИСТИНА <span class="ac2-gold">САМАЯ КРАСИВАЯ</span>';
 
     content.innerHTML = `
