@@ -1456,6 +1456,7 @@
             });
 
             applyGateState();
+            window.addEventListener('DOMContentLoaded', applyGateState);
         })();
 
         
@@ -1766,6 +1767,9 @@
   const overlay = document.getElementById('ac2-overlay');
   const content = document.getElementById('ac2-content');
   const trigger = document.getElementById('ac2-trigger');
+  if (Date.now() >= new Date('2027-01-01T00:00:00+03:00').getTime()) {
+    trigger.style.display = 'block';
+  }
   const muteBtn = document.getElementById('ac2-mute-btn');
   const closeBtn = document.getElementById('ac2-close-btn');
 
